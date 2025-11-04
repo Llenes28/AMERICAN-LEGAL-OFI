@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>American Legal - Centro Internacional de Solución de Conflictos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="imagenes/icono1.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --light-bg: #EBEEF2;
+            --dark-blue: #022340;
+            --medium-blue: #234459;
+            --dark-gray: #253540;
+            --light-gray: #79858C;
+            --gold-accent: #C5A47E;
+            --transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-blue);
+            overflow-x: hidden;
+            position: relative;
+            scroll-behavior: smooth;
+        }
+        
+        .header {
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+            transition: var(--transition);
+        }
+        
+        .header.scrolled {
+            padding: 0.7rem 5%;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .custom-logo-icon {
+            height: 70px;
+            width: auto;
+            margin-right: 12px;
+            vertical-align: middle;
+            transition: var(--transition);
+        }
+        
+        .header.scrolled .custom-logo-icon {
+            height: 55px;
+        }
+        
+        .logo-main {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+            text-decoration: none;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            font-family: 'Century Schoolbook','Times New Roman', Times, serif;
+        }
+        
+        .logo-sub {
+            font-size: 1.0rem;
+            color: black;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-top: 5px;
+            text-align: center;
+            transition: var(--transition);
+        
+        }
+        
+        .header.scrolled .logo-sub {
+            font-size: 0.7rem;
+            margin-top: 3px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+        }
+        
+        .nav-links a {
+            color: var(--dark-blue);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            letter-spacing: 0.5px;
+            padding: 8px 15px;
+            border-radius: 4px;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gold-accent);
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+        
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--medium-blue);
+        }
+        
+        .nav-links a.active {
+            color: var(--dark-blue);
+            font-weight: 600;
+        }
+        
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1.5rem;
+            padding-top: 180px; /* Evita que el header tape el texto principal */
+            background: linear-gradient(rgba(2, 35, 64, 0.8), rgba(2, 35, 64, 0.9)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23022340"/><path d="M0 50L50 0L100 50L50 100Z" fill="%23234459" opacity="0.2"/></svg>');
+            background-size: cover;
+            color: var(--light-bg);
+            margin-top: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, transparent 20%, rgba(2, 35, 64, 0.9) 150%);
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1.8rem;
+            letter-spacing: 2px;
+            line-height: 1.2;
+            text-shadow: 0 2px 15px rgba(0, 0, 0, 0.5);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-family: 'Constantia', 'Times New Roman', Times, serif;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 750px;
+            margin: 0 auto 2.5rem;
+            color: var(--light-gray);
+            line-height: 1.7;
+        }
+        
+        .contact-btn {
+        display: inline-block;
+        background: linear-gradient(135deg, var(--gold-accent), #d4b18c);
+        color: var(--dark-blue);
+        padding: 1.3rem 4rem;
+        font-size: 1.25rem;
+        font-weight: 700;
+        text-decoration: none;
+        border-radius: 50px;
+        margin-top: 1.5rem;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 
+            0 5px 15px rgba(197, 164, 126, 0.4),
+            0 0 20px rgba(255, 215, 0, 0.3) inset,
+            0 10px 30px rgba(0, 0, 0, 0.2);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        border: none;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+        .contact-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, var(--light-bg), #EBEEF2);
+        z-index: -1;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+}
+
+        .contact-btn:hover {
+        color: var(--dark-blue);
+        transform: translateY(-8px);
+        box-shadow: 
+        0 12px 30px rgba(197, 164, 126, 0.6),
+        0 0 30px rgba(255, 215, 0, 0.5) inset,
+        0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+        .contact-btn:hover::before {
+        opacity: 1;
+}
+
+        
+        .services-section {
+            padding: 8rem 5% 6rem;
+            background: var(--light-bg);
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.7rem;
+            margin-bottom: 3.5rem;
+            color: var(--dark-blue);
+            position: relative;
+            font-weight: 700;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: var(--medium-blue);
+            border-radius: 5px;
+        }
+        
+        .intro-text {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--dark-gray);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.8rem;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 7px 25px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            transform: translateY(0);
+        }
+        
+        .service-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .service-header {
+            position: relative;
+            overflow: hidden;
+            padding: 1.7rem 1rem;
+            color: white;
+            text-align: center;
+            background: var(--dark-blue);
+            transition: all 0.5s ease;
+            height: 100px; /* Altura fija para el encabezado */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100px;
+        }
+
+        /* Capa de imagen de fondo */
+        .service-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 1; /* Debajo del texto */
+        }
+
+        /* Texto del título */
+        .service-header h3 {
+            position: relative;
+            z-index: 2; /* Encima de la imagen */
+            font-size: clamp(1.2rem, 1.5vw, 1.5rem);
+            font-weight: 600;
+            color: white !important; /* Fuerza color blanco */
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9); /* Mejor contraste */
+            margin: 0;
+            padding: 15px 10px; /* Aumentamos el padding vertical */
+            line-height: 1.4; /* Mejor espaciado de línea */
+            width: 100%; /* Ocupa todo el ancho para centrar correctamente */
+             box-sizing: border-box; /* Incluye padding en el ancho */
+        }
+
+        /* Efecto al pasar el cursor */
+        .service-card:hover .service-header::before {
+            opacity: 0.8; /* Imagen visible */
+        }
+
+        .service-card:hover .service-header {
+            background: rgba(2, 35, 64, 0.5); /* Fondo más transparente */
+        }
+
+        /* Aumentar tamaño y sombra del texto en hover para mejor legibilidad */
+        .service-card:hover .service-header h3 {
+            transform: scale(1.05);
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 1);
+        }
+        /* Imágenes específicas para cada servicio */
+        .service-card.penal .service-header::before {
+            background-image: url('imagenes/banner-penal.webp');
+        }
+
+        .service-card.administrativo .service-header::before {
+            background-image: url('imagenes/banner-administrativo.jpg');
+        }
+
+        .service-card.civil .service-header::before {
+            background-image: url('imagenes/banner-civil.jpg');
+        }
+
+        .service-card.politicas .service-header::before {
+            background-image: url('imagenes/banner-politicas.jpg');
+        }
+
+        .service-card.fedatario .service-header::before {
+            background-image: url('imagenes/banner-fedatario.jpg');
+        }
+        .service-header h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .service-content {
+            padding: 2.2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-content p {
+            color: var(--dark-gray);
+            line-height: 1.7;
+            margin-bottom: 1.8rem;
+            font-size: 1.05rem;
+        }
+        
+        .service-link {
+            margin-top: auto;
+            display: inline-block;
+            padding: 13px 28px;
+            background: var(--medium-blue);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: var(--transition);
+            text-align: center;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .service-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--dark-blue);
+            transition: var(--transition);
+            z-index: -1;
+        }
+        
+        .service-link:hover {
+            background: var(--medium-blue);
+        }
+        
+        .service-link:hover::before {
+            width: 100%;
+        }
+        
+        /* Service Detail Pages */
+        .service-detail {
+            padding: 8rem 5% 5rem;
+            min-height: 100vh;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .service-detail.active {
+            display: block;
+            opacity: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .service-hero {
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            position: relative;
+            margin-bottom: 4rem;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(2, 35, 64, 0.8) 0%, rgba(2, 35, 64, 0.6) 100%);
+        }
+        
+        .saneamiento .service-hero {
+            background: url('imagenes/CASA-CON-LLAVE.jpg') center/cover no-repeat;
+        }
+        
+        .penal .service-hero {
+            background: url('imagenes/MAZO1.jpg') center/cover no-repeat;
+        } 
+        
+        .administrativo .service-hero {
+            background: url('imagenes/ciega.jpg') center/cover no-repeat;
+        }
+        
+        .civil .service-hero {
+            background: url('imagenes/derecho-civil.jpg') center/cover no-repeat;
+        }
+        
+        .politicas .service-hero {
+            background: url('imagenes/politicas-publicas.jpg') center/cover no-repeat;
+        }
+        .fedatario .service-hero {
+            background: url('imagenes/fedatario.webp') center/cover no-repeat;
+        }
+        
+        .service-hero-content {
+            max-width: 800px;
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .service-hero-content h2 {
+            font-size: 3.2rem;
+            margin-bottom: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .service-hero-content p {
+            font-size: 1.25rem;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            color: var(--light-bg);
+            max-width: 700px;
+        }
+        
+        .service-content-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            position: relative;
+            top: -50px;
+        }
+        
+        .service-content-section p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 1.8rem;
+            color: var(--dark-gray);
+        }
+        .clients-section {
+            padding-top: 180px; /* Ajusta según la altura de tu header */
+        }
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 3fr));
+            gap: 2rem;
+        }
+
+        .client-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .client-item img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .client-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 6rem;
+        }
+
+        .client-item p {
+            color: var(--dark-gray);
+            font-size: 1rem;
+        }
+        .reserva-container {
+            text-align: center;
+            margin: 3.5rem 0;
+        }
+        
+        .reserva-btn {
+            display: inline-block;
+            background: var(--dark-blue);
+            color: var(--light-bg);
+            padding: 1.3rem 4rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: var(--transition);
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.2);
+            border: 2px solid var(--dark-blue);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .reserva-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--gold-accent);
+            transition: var(--transition);
+            z-index: -1;
+        }
+        
+        .reserva-btn:hover {
+            color: var(--dark-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        }
+        
+        .reserva-btn:hover::before {
+            width: 100%;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 25px;
+            background: var(--medium-blue);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-bottom: 3rem;
+            font-weight: 600;
+            transition: var(--transition);
+            gap: 10px;
+        }
+        
+        .back-btn:hover {
+            background: var(--dark-blue);
+            transform: translateX(-5px);
+        }
+        
+        /* Modal de contacto */
+        .contact-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+        
+        .contact-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh; /* Limita la altura máxima al 90% de la ventana */
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 0 10px; /* Espacio lateral en móviles */
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+        .modal-body {
+            padding: 2.5rem;
+            overflow-y: auto; /* Permite scroll si el contenido es muy grande */
+            max-height: 60vh; /* Ajusta según el tamaño del header */
+            }
+
+        .contact-modal.active .modal-content {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, var(--dark-blue), var(--medium-blue));
+            padding: 1.8rem;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h2 {
+            font-size: 1.9rem;
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .close-modal:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+        
+        .modal-body {
+            padding: 2.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: var(--dark-gray);
+            font-weight: 500;
+            font-size: 1.05rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #e0e4e8;
+            border-radius: 6px;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            background: #f9fafb;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--medium-blue);
+            box-shadow: 0 0 0 3px rgba(35, 68, 89, 0.15);
+            background: white;
+        }
+        
+        textarea.form-control {
+            min-height: 170px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: var(--medium-blue);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 1.5rem;
+            box-shadow: 0 5px 15px rgba(35, 68, 89, 0.3);
+        }
+        
+        .submit-btn:hover {
+            background: var(--dark-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(35, 68, 89, 0.4);
+        }
+        
+        .footer {
+            background: linear-gradient(to bottom, var(--dark-gray), #1c2a35);
+            padding: 4rem 5% 2rem;
+            color: var(--light-bg);
+            position: relative;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--gold-accent), var(--medium-blue));
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.8rem;
+            position: relative;
+            padding-bottom: 12px;
+            color: var(--gold-accent);
+            font-weight: 600;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--light-gray);
+            border-radius: 3px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links a {
+            color: #b0bcc5;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            font-size: 1.05rem;
+        }
+        
+        .footer-links a i {
+            margin-right: 12px;
+            color: var(--gold-accent);
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .footer-links a:hover i {
+            color: white;
+        }
+        
+        .contact-info {
+            color: #b0bcc5;
+        }
+        
+        .contact-info p {
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: flex-start;
+            font-size: 1.05rem;
+        }
+        
+        .contact-info i {
+            margin-right: 15px;
+            width: 20px;
+            color: var(--gold-accent);
+            margin-top: 4px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(235, 238, 242, 0.15);
+            border-radius: 50%;
+            color: var(--light-bg);
+            font-size: 1.3rem;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--medium-blue);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(235, 238, 242, 0.15);
+            color: #8f9da7;
+            font-size: 0.95rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2.7rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 0.5rem 0.5rem;
+                position: fixed;
+                height: auto;
+                min-height: 60px;
+            }
+            
+            .header.scrolled {
+                padding: 0.8rem 1.2rem;
+            }
+            
+            .nav-links {
+                gap: 0.8rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .contact-btn {
+                padding: 1rem 2.5rem;
+                font-size: 1.1rem;
+            }
+            
+            .services-section {
+                padding: 6rem 1.5rem 4rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .service-hero-content h2 {
+                font-size: 2.2rem;
+            }
+            
+            .service-content-section {
+                padding: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.9rem;
+            }
+            
+            .service-header h3 {
+                font-size: 1.3rem;
+            }
+        }
+        @media (max-width: 992px) {
+            .service-header {
+                padding: 1.5rem 0.8rem;
+                min-height: 90px;
+            }
+            
+            .service-header h3 {
+                font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+                padding: 12px 8px;
+            }
+        }
+        @media (max-width: 600px) {
+            .modal-content {
+                width: 98vw;
+                max-width: 98vw;
+                max-height: 98vh;
+                margin: 0 1vw;
+                border-radius: 8px;
+                padding: 0;
+            }
+            .modal-header,
+            .modal-body {
+                padding: 1rem;
+            }
+            .modal-body {
+                max-height: 65vh;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .service-header {
+                padding: 1.2rem 0.5rem;
+                min-height: 80px;
+            }
+            
+            .service-header h3 {
+                font-size: 1.2rem;
+                padding: 10px 5px;
+                line-height: 1.3;
+            }
+        }
+        .team-section {
+                padding: 8rem 5% 6rem;
+                background: var(--light-bg);
+            }
+
+            .team-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 2rem;
+            }
+
+            .team-member {
+                position: relative;
+                overflow: hidden;
+                border-radius: 15px;
+            }
+
+            .member-photo {
+                position: relative;
+                border-radius: 15px;
+                background-color: rgba(2, 35, 64, 0.1); /* Azul sutil */
+                transition: all 0.3s ease; /* Transición suave */
+            }
+
+            .member-photo img {
+                width: 100%;
+                height: auto;
+                display: block;
+                transition: filter 0.3s ease; /* Transición suave para la imagen */
+            }
+
+            .member-photo:hover img {
+                filter: brightness(0.7); /* Oscurecer la imagen al pasar el cursor */
+            }
+
+            .member-info {
+                position: absolute;
+                bottom: -100%; /* Oculto inicialmente */
+                left: 0;
+                right: 0;
+                background: rgba(2, 35, 64, 0.9); /* Fondo oscuro para el texto */
+                color: white;
+                padding: 1rem;
+                text-align: center;
+                transition: bottom 0.3s ease; /* Transición suave */
+            }
+
+            .member-photo:hover .member-info {
+                bottom: 0; /* Muestra el texto al pasar el cursor */
+            }
+            .team-image-link {
+            display: block;
+            max-width: 800px; /* Ancho máximo de la imagen */
+            margin: 2rem auto 0 auto; /* Centra la imagen */
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+        
+        .team-image-link:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .team-image-link img {
+            width: 100%;
+            display: block; /* Elimina espacio extra debajo de la imagen */
+        }
+
+        .team-detail-page {
+            /* Estilos para la página de detalle del equipo */
+            background-color: var(--light-bg);
+            padding-bottom: 6rem;
+        }
+        </style>
+    </head>
+    <body>
+    <!-- Encabezado -->
+    <header class="header">
+        <div class="logo">
+            <a href="#" class="logo-main" id="mainLogo">
+                <img src="imagenes/icono1.png" alt="Logo American Legal" class="custom-logo-icon">
+                AMERICAN LEGAL
+            </a>
+            <div class="logo-sub">Centro Internacional de Solución de Conflictos</div>
+        </div>
+        <nav class="nav-links">
+            <a href="#" id="homeLink" class="active"><i class="fas fa-home"></i> Inicio</a>
+            <a href="#services"><i class="fas fa-gavel"></i> Servicios</a>
+            <a href="#" id="teamHeaderLink"><i class="fas fa-users"></i> Equipo</a>
+            <a href="#" id="clientsHeaderLink"><i class="fas fa-handshake"></i> Próximamente</a>
+            <a href="#"><i class="fas fa-envelope"></i> Contacto</a>
+        </nav>
+    </header>
+
+    <!-- Sección Hero -->
+    <section class="hero" id="mainHero">
+        <div class="hero-content">
+            <h1>EXCELENCIA LEGAL AL SERVICIO DE TUS PROBLEMAS</h1>
+            <p>Soluciones jurídicas internacionales con profesionalismo y dedicación</p>
+            <button class="contact-btn" id="contactBtn">CONTÁCTANOS</button>
+        </div>
+    </section>
+
+    <!-- Sección de servicios -->
+    <section class="services-section" id="services">
+        <h2 class="section-title">Nuestros Servicios Legales</h2>
+        <div class="intro-text">
+            <p>En un mundo donde la seguridad legal es la base de toda tranquilidad, nuestro equipo de abogados especializados se dedica a brindarte asesoría integral y soluciones a medida. Con un profundo compromiso ético y años de experiencia en diversas áreas del derecho, garantizamos un acompañamiento cercano y resultados sólidos.</p>
+        </div>
+        <div class="services-grid">
+     <div class="service-card fedatario digital">
+                <div class="service-header">
+                    <h3>Servicio de Fedatario Digital</h3>
+                </div>
+                <div class="service-content">
+                    <p>Servicio de fe pública electrónica, firma y certificación digital de documentos.</p>
+                    <a href="#" class="service-link" data-service="fedatario">Ver detalles</a>
+                </div>
+            </div>
+            <div class="service-card penal">
+                <div class="service-header">
+                    <h3>Consultoría en legal</h3>
+                </div>
+                <div class="service-content">
+                    <p>Ofrecemos asesoría experta en materias penales: evaluación de riesgos jurídicos, elaboración de estrategias de defensa, acompañamiento en diligencias y representación ante instancias judiciales.</p>
+                    <a href="#" class="service-link" data-service="penal">Ver detalles</a>
+                </div>
+            </div>
+    </section>
+       <!-- Sección de Equipo -->
+        <section class="team-section" id="teamSection">
+            <h2 class="section-title">Nuestro Equipo de Abogados</h2>
+            
+            <a href="#" id="viewTeamDetailBtn" class="team-image-link">
+                <img src="imagenes/equipo-portada.jpg" alt="Conoce a nuestro equipo legal">
+            </a>
+        </section>
+        <section id="teamDetail" class="service-detail team-detail-page">
+            
+            <h2 class="section-title" style="padding-top: 8rem; margin-bottom: 3.5rem;">Nuestro Equipo</h2>
+            
+            <div class="team-grid" style="max-width: 900px; margin: 0 auto 4rem auto;">
+                <div class="team-member">
+                    <div class="member-photo">
+                        <img src="imagenes/KENNY.png" alt="Nombre Abogado 1">
+                        <div class="member-info">
+                            <h3>Dr. Kenny Soto Palomino</h3>
+                            <p>Socio - Especialidad en Civil y comercial</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">
+                        <img src="imagenes/gordillo.png" alt="Nombre Abogado 2">
+                        <div class="member-info">
+                            <h3>Nombre Abogado 2</h3>
+                            <p>Socio - Especialidad en Derecho Civil</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">
+                        <img src="imagenes/jerry.png" alt="Nombre Abogado 3">
+                        <div class="member-info">
+                            <h3>Dr. Jerry Ñaupari Huaylla</h3>
+                            <p>Socio - Especialidad en Derecho Administrativo</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">
+                        <img src="imagenes/gordillo.png" alt="Nombre Abogado 4">
+                        <div class="member-info">
+                            <h3>Nombre Abogado 4</h3>
+                            <p>Socio - Especialidad en Derecho Laboral</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">
+                        <img src="imagenes/gordillo.png" alt="Nombre Abogado 5">
+                        <div class="member-info">
+                            <h3>Nombre Abogado 5</h3>
+                            <p>Socio - Especialidad en Derecho Internacional</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </section>
+         <!-- Sección de Clientes -->
+            <section class="clients-section" id="clientsSection" style="display: none;">
+            <h2 class="section-title">Próximamente</h2>
+            <div class="intro-text">
+                <p>Esta sección estará disponible próximamente.</p>
+            </div>
+        </section>
+
+    <!-- Detalles de servicios -->
+     <section id="fedatario" class="service-detail fedatario" id="service5">
+        <div class="service-hero">
+            <div class="service-hero-content">
+                <h2> Servicio de Fedatario Digital</h2>
+                <p>Damos fe a tus documentos digitales de manera rapida y eficiente</p>
+            </div>
+        </div>
+        <div class="service-content-section">
+            <p>Como fedatarios juramentados, somos los guardianes de la autenticidad de tus documentos al transformarlos en microformas. Gracias a nuestra intervención, esas microformas pueden visualizarse con visores o pantallas y reproducirse en copias impresas idénticas al documento original.</p>
+            
+            <p>En la práctica, nuestro servicio abarca:</p>
+            <ul style="margin-left: 20px; margin-bottom: 1.5rem;">
+                 <li><strong> Definición técnica de la imagen</strong> Aplicamos los estándares de la Ley para crear microformas: imágenes reducidas y condensadas que reproducen fielmente cada página, con la calidad y durabilidad exigidas..</li>
+                <li><strong>Competencia y acreditación del fedatario</strong> Actuamos como funcionarios de fe pública, perfectamente habilitados tras presentar constancia de concurso notarial, diploma de idoneidad técnica y juramento ante la Corte.</li>
+                <li><strong>Preparación y certificación inicial</strong> Verificamos que tus documentos digitales y materiales cumplan las normas de calidad, definición, densidad e inalterabilidad establecidas por la Ley.</li>
+                <li><strong>Registro y supervisión del proceso</strong> Al iniciar, extendemos un único acta de apertura que documenta fecha, hora y lote de documentos; supervisamos toda la micrograbación y concluimos con el acta de cierre, que detalla el número de imágenes procesadas y observa las incidencia.</li>
+                <li><strong>Validación final y testimonios</strong> Una vez concluido el trabajo, emitimos el acta de conformidad, firmada digitalmente, y entregamos los testimonios correspondientes para tu archivo, asegurando la trazabilidad y formalidad del proceso.</li>
+                <li><strong>Organización del microarchivo</strong> Codificamos correlativamente cada soporte y construimos un índice de fácil búsqueda, recuperación y reproducción exacta de cualquier documento. Esto convierte tu archivo en un sistema seguro, compacto y eficiente.</li>
+                <li><strong>Copias fieles y valor probatorio</strong>Producimos microduplicados y copias impresas o digitales fidedignas para auditorías, peritajes o tribunales. Todos los medios obtenidos tienen plena validez legal y sustituyen a los originales para efectos legales y probatorios </li>
+            </ul>
+            
+            <p>Con nosotros, y nuestro equipamento especializado, tus archivos pasan a un formato seguro, compacto y jurídicamente inviolable, manteniendo intacto el mérito de los originales y facilitando su uso en cualquier procedimiento legal o administrativo.</p>
+            
+            <div class="reserva-container">
+                <button class="reserva-btn">Haz una reserva</button>
+            </div>
+        </div>
+     </section>
+
+    <section id="penal" class="service-detail penal" id="service1">
+        <div class="service-hero">
+            <div class="service-hero-content">
+                <h2>Consultoría en Materias Penales</h2>
+                <p>Protección legal especializada en delitos ambientales y contra la administración pública con estrategias de defensa efectivas.</p>
+            </div>
+        </div>
+        <div class="service-content-section">
+            <p>En nuestro centro, somos expertos en la defensa de quienes enfrentan acusaciones relacionadas con la corrupción, malversación de fondos, negociación incompatible y demás ilícitos contra la Administración Pública. Nos especializamos en comprender la complejidad de estos casos y diseñar soluciones jurídicas que salvaguarden su reputación y sus derechos.</p>
+            
+            <p>Servicios que ofrecemos:</p>
+            <ul style="margin-left: 20px; margin-bottom: 1.5rem;">
+                <li>Evaluación de riesgos jurídicos en casos penales</li>
+                <li>Elaboración de estrategias de defensa personalizadas</li>
+                <li>Acompañamiento en diligencias policiales y fiscales</li>
+                <li>Representación ante todas las instancias judiciales</li>
+                <li>Defensa en procesos de flagrancia y no flagrancia</li>
+                <li>Asesoría en recursos y apelaciones</li>
+                <li>Defensa de víctimas en procesos penales</li>
+            </ul>
+            
+            <p>Nuestros abogados penalistas cuentan con amplia experiencia en litigación y una tasa de éxito en casos complejos. Trabajamos con absoluta confidencialidad y dedicación para lograr los mejores resultados.</p>
+            
+            <div class="reserva-container">
+                <button class="reserva-btn" id="reservaBtn2">Haz una reserva</button>
+            </div>
+        </div>
+    </section>
+    
+    <div class="contact-modal" id="contactModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Contáctenos</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nombre completo</label>
+                        <input type="text" id="name" class="form-control" required placeholder="Ingrese su nombre">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" class="form-control" required placeholder="Ingrese su correo">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Número de teléfono</label>
+                        <input type="tel" id="phone" class="form-control" required placeholder="Ingrese su teléfono">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service">Servicio de interés</label>
+                        <select id="service" class="form-control">
+                            <option value="">Seleccione un servicio</option>
+                            <option value="penal">Consultoría en Materias Penales</option>
+                            <option value="fedatario">Fedatario Digital</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Comentarios o consulta</label>
+                        <textarea id="message" class="form-control" required placeholder="Describa su consulta legal"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Enviar consulta</button>
+                </form>
+            </div>
+        </div>
+    </div>
+        <!-- Detalle del servicio Fedatario Digital -->
+    
+    
+    <!-- Modal de contacto -->
+    <div class="contact-modal" id="contactModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Contáctenos</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nombre completo</label>
+                        <input type="text" id="name" class="form-control" required placeholder="Ingrese su nombre">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" class="form-control" required placeholder="Ingrese su correo">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Número de teléfono</label>
+                        <input type="tel" id="phone" class="form-control" required placeholder="Ingrese su teléfono">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service">Servicio de interés</label>
+                        <select id="service" class="form-control">
+                            <option value="">Seleccione un servicio</option>
+                            <option value="penal">Consultoría en Materias Penales</option>
+                            <option value="civil">SOLUCIÓN DE CONFLICTOS CIVILES</option>
+                            <option value="notarial">MATERIA NOTARIAL Y REGISTRAL</option>
+                            <option value="fedatario">Fedatario Digital</option>
+                            <option value="procesosNoContenciosos">Procesos No Contenciosos</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Comentarios o consulta</label>
+                        <textarea id="message" class="form-control" required placeholder="Describa su consulta legal"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Enviar consulta</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Pie de página -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>AMERICAN LEGAL</h3>
+                <p>Centro Internacional de Solución de Conflictos</p>
+                <p>Ofrecemos servicios legales de alta calidad con un enfoque personalizado y profesional para resolver sus problemas jurídicos a nivel internacional.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Enlaces rápidos</h3>
+                <ul class="footer-links">
+                    <li><a href="#" id="footerHomeLink"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                    <li><a href="#services" id="footerServicesLink"><i class="fas fa-chevron-right"></i> Servicios</a></li>
+                    <li><a href="#" id="teamFooterLink"><i class="fas fa-chevron-right"></i> Equipo</a></li>
+                    <li><a href="#" id="clientsFooterLink"><i class="fas fa-chevron-right"></i> Próximamente</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Contacto</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Áreas de práctica</h3>
+                <ul class="footer-links">
+                    <li><a href="#" class="service-trigger" data-service="penal"><i class="fas fa-chevron-right"></i> Consultoría Penal</a></li>
+                    <li><a href="#" class="service-trigger" data-service="fedatario"><i class="fas fa-chevron-right"></i> Fedatario Digital</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Información de contacto</h3>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> Jr. Abtao 1348, Ciudad de Huánuco</p>
+                    <p><i class="fas fa-phone"></i> +1 (123) 456-7890</p>
+                    <p><i class="fas fa-envelope"></i> info@americanlegal.com</p>
+                    <p><i class="fas fa-clock"></i> Lunes-Viernes: 9:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            &copy; 2025 American Legal - Centro Internacional de Solución de Conflictos. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script>
+        // --- INICIO DEL NUEVO SCRIPT ORGANIZADO ---
+
+        // 1. DEFINIR TODOS LOS ELEMENTOS IMPORTANTES
+        const mainHero = document.getElementById('mainHero');
+        const servicesSection = document.getElementById('services');
+        const teamSection = document.getElementById('teamSection');
+        const clientsSection = document.getElementById('clientsSection');
+        const footer = document.querySelector('.footer');
+        const serviceDetails = document.querySelectorAll('.service-detail');
+        const viewTeamDetailBtn = document.getElementById('viewTeamDetailBtn');
+        
+        // Links de Navegación
+        const homeLink = document.getElementById('homeLink');
+        const mainLogo = document.getElementById('mainLogo');
+        const footerHomeLink = document.getElementById('footerHomeLink');
+        const navServicesLink = document.querySelector('a[href="#services"]');
+        const footerServicesLink = document.getElementById('footerServicesLink');
+        
+        // Links de Equipo
+        const teamHeaderLink = document.getElementById('teamHeaderLink');
+        const teamFooterLink = document.getElementById('teamFooterLink');
+
+        // Links de Clientes ("Próximamente")
+        const clientsHeaderLink = document.getElementById('clientsHeaderLink');
+        const clientsFooterLink = document.getElementById('clientsFooterLink');
+
+        // Links de Detalles de Servicio
+        const serviceLinks = document.querySelectorAll('.service-link');
+        const serviceTriggers = document.querySelectorAll('.service-trigger');
+
+        // Links de Contacto y Modal
+        const contactBtn = document.getElementById('contactBtn');
+        const reservaBtns = document.querySelectorAll('.reserva-btn');
+        const contactModal = document.getElementById('contactModal');
+        const closeModal = document.getElementById('closeModal');
+        const contactForm = document.getElementById('contactForm');
+        const contactNavLinks = document.querySelectorAll('a[href="#"]'); // Para los enlaces "Contacto"
+
+        // Header
+        const header = document.querySelector('.header');
+
+        // 2. EL "GERENTE" DE SECCIONES
+        // Esta única función controla QUÉ se muestra y QUÉ se oculta.
+        function showPage(pageId) {
+            
+            // Primero, ocultar todo
+            mainHero.style.display = 'none';
+            servicesSection.style.display = 'none';
+            teamSection.style.display = 'none';
+            clientsSection.style.display = 'none';
+            footer.style.display = 'none';
+            serviceDetails.forEach(d => d.classList.remove('active'));
+
+            // Segundo, mostrar la página solicitada
+            switch (pageId) {
+                case 'home':
+                    mainHero.style.display = 'flex';
+                    servicesSection.style.display = 'block';
+                    footer.style.display = 'block';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    break;
+                
+                case 'services':
+                    // Igual que 'home' pero con scroll a servicios
+                    mainHero.style.display = 'flex';
+                    servicesSection.style.display = 'block';
+                    footer.style.display = 'block';
+                    document.getElementById('services').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    break;
+
+                case 'team':
+                    teamSection.style.display = 'block';
+                    footer.style.display = 'block';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    break;
+                
+                case 'clients':
+                    clientsSection.style.display = 'block';
+                    footer.style.display = 'block';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    break;
+                
+                default:
+                    // Asumir que es un detalle de servicio (ej. 'penal', 'fedatario')
+                    const detail = document.getElementById(pageId);
+                    if (detail) {
+                        detail.classList.add('active'); // Esto muestra el detalle
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else {
+                        // Si no se encuentra, ir a home
+                        showPage('home');
+                    }
+            }
+        }
+
+        // 3. ASIGNAR TAREAS (EVENT LISTENERS)
+
+        // Tarea: Mostrar "Home"
+        [homeLink, mainLogo, footerHomeLink].forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage('home');
+            });
+        });
+
+        // Tarea: Mostrar "Home" y scrollear a Servicios
+        [navServicesLink, footerServicesLink].forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage('services');
+            });
+        });
+
+        // Tarea: Mostrar Detalle de Equipo
+        if(viewTeamDetailBtn) {
+            viewTeamDetailBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage('teamDetail'); // Llama al Gerente con el ID de la nueva sección
+            });
+        }
+
+        // Tarea: Mostrar "Próximamente" (Clientes)
+        [clientsHeaderLink, clientsFooterLink].forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage('clients');
+            });
+        });
+
+        // Tarea: Mostrar Detalle de Servicio
+        [...serviceLinks, ...serviceTriggers].forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const serviceId = link.getAttribute('data-service');
+                showPage(serviceId);
+            });
+        });
+
+        // 4. FUNCIONALIDAD DEL MODAL DE CONTACTO (Esto estaba bien)
+
+        function openModal() {
+            contactModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModalFunc() {
+            contactModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Tarea: Abrir Modal
+        contactBtn.addEventListener('click', openModal);
+        reservaBtns.forEach(btn => btn.addEventListener('click', openModal));
+        
+        // Los enlaces de "Contacto" en el menú
+        document.querySelectorAll('a').forEach(link => {
+            if (link.textContent.trim().toLowerCase().includes('contacto')) {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    openModal();
+                });
+            }
+        });
+
+        // Tarea: Cerrar Modal
+        closeModal.addEventListener('click', closeModalFunc);
+        contactModal.addEventListener('click', (e) => {
+            if (e.target === contactModal) {
+                closeModalFunc();
+            }
+        });
+
+        // Tarea: Enviar formulario a WhatsApp
+        if(contactForm){
+            contactForm.addEventListener('submit', function(e){
+                e.preventDefault();
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const service = document.getElementById('service').value.trim();
+                const message = document.getElementById('message').value.trim();
+                const whatsappNumber = '51963079322';
+                const text = `Consulta desde la web:\nNombre: ${name}\nCorreo: ${email}\nTeléfono: ${phone}\nServicio: ${service}\nMensaje: ${message}`;
+                window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`, '_blank');
+                contactForm.reset();
+                closeModalFunc();
+            });
+        }
+        
+        // 5. EFECTO SCROLL DEL HEADER (Esto estaba bien)
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
